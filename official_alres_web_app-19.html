@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>OFFICIAL ALRES</title>
+<style>
+:root{--red:#e32636;--bg:#0b0b0d;--panel:#17171b;--muted:#a6a6ad;--white:#f7f7f8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 50% 0%,#3b1118 0,#151014 35%,var(--bg) 75%);color:var(--white);display:grid;place-items:center;padding:22px}
+.app{width:min(100%,430px);min-height:590px;background:rgba(20,20,24,.96);border:1px solid #383238;border-radius:26px;padding:30px 25px;box-shadow:0 22px 70px #0009;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:32px}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#ff4655,#8e101c);display:grid;place-items:center;font-weight:900;font-size:17px;letter-spacing:1px;box-shadow:0 6px 22px #e3263644}
+.brand-name{font-weight:800;letter-spacing:2px}.brand-sub{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:1px}
+.screen{display:none;flex:1;flex-direction:column}.screen.active{display:flex}
+.eyebrow{color:#ff6672;font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin:10px 0 13px}
+h1{font-size:clamp(29px,8vw,39px);line-height:1.08;margin:0 0 14px}
+p{color:#bdbdc4;line-height:1.6;font-size:14px;margin:0 0 25px}
+.accent{color:#ff5968}
+button{border:0;border-radius:13px;background:linear-gradient(100deg,#f13b4b,#b81428);color:white;font-size:14px;font-weight:800;letter-spacing:1px;padding:16px 18px;cursor:pointer;width:100%;margin-top:auto;box-shadow:0 8px 22px #d51b3033}
+button:focus,input:focus{outline:2px solid #ff7883;outline-offset:2px}
+.secondary{background:#29292f;box-shadow:none;margin-top:12px}
+.form-title{font-size:27px;margin-bottom:9px}
+label{display:block;font-size:12px;color:#d8d8dc;margin:17px 0 8px;font-weight:700;letter-spacing:.4px}
+input{width:100%;border:1px solid #3b3b43;border-radius:11px;background:#101014;color:white;padding:14px;font-size:15px}
+input::placeholder{color:#777780}
+.note{font-size:11px;color:#92929b;line-height:1.5;margin:16px 0 20px}
+.progress{height:4px;background:#333038;border-radius:5px;margin:0 0 25px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--red);width:33%;transition:width .2s}
+.step2 .progress span{width:66%}.step3 .progress span{width:100%}
+.footer{font-size:10px;color:#777780;text-align:center;margin-top:20px}
+.back{background:transparent;border:1px solid #414149;color:#d9d9df;box-shadow:none;margin-top:12px}
+</style>
+</head>
+<body>
+<main class="app">
+  <div class="brand">
+    <div class="logo">A</div>
+    <div><div class="brand-name">OFFICIAL ALRES</div><div class="brand-sub">WELCOME TO OUR COMMUNITY</div></div>
+  </div>
+
+  <section class="screen active step1" id="welcome">
+    <div class="progress"><span></span></div>
+    <div class="eyebrow">Official Alres Community</div>
+    <h1>Selamat datang di <span class="accent">OFFICIAL ALRES</span></h1>
+    <p>Tempat untuk mengenal komunitas ALRES. Lanjutkan untuk masuk dan mengisi profil singkat.</p>
+    <button onclick="showScreen('login')">MULAI</button>
+  </section>
+
+  <section class="screen step2" id="login">
+    <div class="progress"><span></span></div>
+    <div class="eyebrow">Langkah 02</div>
+    <h1 class="form-title">Login</h1>
+    <p>Selamat datang kembali! Tekan tombol di bawah untuk melanjutkan ke pengisian profil.</p>
+    <button onclick="showScreen('profile')">LANJUTKAN</button>
+    <button class="back" onclick="showScreen('welcome')">KEMBALI</button>
+  </section>
+
+  <section class="screen step3" id="profile">
+    <div class="progress"><span></span></div>
+    <div class="eyebrow">Langkah 03 · Profil</div>
+    <h1 class="form-title">Kenalan dulu!</h1>
+    <p>Isi informasi singkat berikut untuk melanjutkan ke komunitas.</p>
+    <form id="profileForm">
+      <label for="name">NAMA</label>
+      <input id="name" name="name" type="text" maxlength="40" placeholder="Masukkan nama" autocomplete="name" required>
+      <label for="city">ASKOT (ASAL KOTA)</label>
+      <input id="city" name="city" type="text" maxlength="50" placeholder="Masukkan asal kota" required>
+      <label for="age">UMUR</label>
+      <input id="age" name="age" type="number" min="13" max="99" inputmode="numeric" placeholder="Masukkan umur" required>
+      <div class="note">Privasi: informasi yang kamu isi hanya digunakan di halaman ini dan tidak dikirim atau disimpan oleh aplikasi. Jangan masukkan alamat rumah, nomor telepon, atau informasi pribadi sensitif.</div>
+      <button type="submit">KIRIM & GABUNG</button>
+    </form>
+    <button class="back" onclick="showScreen('login')">KEMBALI</button>
+  </section>
+  <div class="footer">© 2026 OFFICIAL ALRES</div>
+</main>
+<script>
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('profileForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!this.reportValidity()) return;
+  // Data form tidak dikirim ke mana pun; hanya membuka tautan undangan komunitas.
+  window.location.href='https://chat.whatsapp.com/E8c0hISG09uIqzXMYsWYpG?s=cl&p=a&iam=2';
+});
+</script>
+</body>
+</html>
